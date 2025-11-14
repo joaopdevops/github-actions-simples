@@ -36,7 +36,7 @@ source venv/bin/activate
 
 3. Instale as dependências:
 ```bash
-pip install pytest
+pip install -r requirements.txt
 ```
 
 ## 🧪 Executar Testes
@@ -51,19 +51,28 @@ pytest
 .
 ├── .github/
 │   └── workflows/
-│       └── tests.yml          # Workflow do GitHub Actions
+│       ├── tests.yml          # Workflow principal de testes
+│       └── first-actions.yml  # Workflow com matrix strategy
 ├── addition.py                # Função principal
 ├── test_addition.py           # Testes unitários
+├── requirements.txt           # Dependências do projeto
 ├── .gitignore                 # Arquivos ignorados pelo Git
 └── README.md                  # Este arquivo
 ```
 
 ## 🔄 CI/CD
 
-O projeto usa GitHub Actions para executar testes automaticamente:
+O projeto usa GitHub Actions com **dois workflows**:
+
+### `tests.yml`
 - Roda a cada push na branch `main`
 - Roda em pull requests
-- Executa todos os testes com pytest
+- Testa apenas no Python 3.12
+
+### `first-actions.yml`
+- Roda em todos os pushes
+- Usa **matrix strategy** para testar em Python 3.11, 3.12 e 3.13
+- Garante compatibilidade com múltiplas versões
 
 ## 📝 Licença
 
